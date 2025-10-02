@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero-split">
+    <div class="hero-bg-image"></div>
+    <a class="split left split-link" asp-controller="Topic" asp-action="Index" asp-route-category="Training">
+        <div class="content">
+            <h1 class="title">Training</h1>
+            <p class="subtitle">Workouts, routines, and performance tips.</p>
+            <span class="btn btn-light btn-lg">Explore Training Topics</span>
+        </div>
+    </a>
+    <a class="split right split-link" asp-controller="Topic" asp-action="Index" asp-route-category="Nutrition">
+        <div class="content">
+            <h1 class="title">Nutrition</h1>
+            <p class="subtitle">Meals, macros, and healthy lifestyle.</p>
+            <span class="btn btn-outline-light btn-lg">Explore Nutrition Topics</span>
+        </div>
+    </a>
+    <div class="overlay-gradient"></div>
+</section>

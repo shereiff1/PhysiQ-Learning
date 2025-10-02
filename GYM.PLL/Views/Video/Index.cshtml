@@ -1,0 +1,27 @@
+@model IEnumerable<GYM.BLL.ModelVM.Video.DisplayVideo>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Videos</h2>
+    </div>
+    <div class="row g-4">
+        @foreach (var v in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="ratio ratio-16x9">
+                        <video controls src="/@v.VideoPath"></video>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-secondary">@v.Category</span>
+                            <small class="text-muted">@v.UploadedOn.ToString("g")</small>
+                        </div>
+                        <div class="mt-2 text-light">@v.TopicName</div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+

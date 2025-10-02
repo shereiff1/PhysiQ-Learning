@@ -1,0 +1,20 @@
+﻿
+
+namespace GYM.BLL.ModelVM.User
+{
+    public class UserProfile
+    {
+        public string Id { get; set; }
+        public string? Name { get; set; }
+
+        public string? Email { get; set; }
+
+        public string? UserName { get; set; }
+
+        public DateTime CreatedOn { get; private set; }
+        public DateTime? ModifiedOn { get; private set; }
+        public string? ProfilePicture { get; private set; }
+
+
+    }
+}

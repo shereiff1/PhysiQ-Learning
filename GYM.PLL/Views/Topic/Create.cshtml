@@ -1,0 +1,21 @@
+@model GYM.BLL.ModelVM.Topic.CreateTopicVM
+@using GYM.DAL.Entities;
+
+<div class="container mt-4">
+    <h2>Create Topic</h2>
+    <form asp-action="Create" asp-controller="Topic" method="post">
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Category" class="form-label"></label>
+            <select asp-for="Category" class="form-select" asp-items="Html.GetEnumSelectList<Category>()"></select>
+            <span asp-validation-for="Category" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Create</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
