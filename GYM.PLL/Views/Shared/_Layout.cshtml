@@ -13,10 +13,10 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-gradient shadow-sm">
+        <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
             <div class="container">
-                <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">
-                    <span class="brand-accent">GYM</span> Portal
+                <a class="navbar-brand fs-4" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="brand-accent">GYM</span> <span class="fw-light">Portal</span>
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -32,7 +32,7 @@
         </nav>
     </header>
 
-    <main class="page-wrap py-4">
+    <main class="page-wrap py-5 mt-5">
         <div class="container">
             @RenderBody()
         </div>

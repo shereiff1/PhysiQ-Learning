@@ -14,12 +14,15 @@ namespace GYM.BLL.Services.Implementation
         private readonly UserManager<User> userManager;
         private readonly SignInManager<User> signInManager;
         private readonly IEmailServices emailService;
-        public AccountServices(IUserRepo repo, UserManager<User> userManager, SignInManager<User> signInManager, IEmailServices emailService)
+        private readonly RoleManager<IdentityRole> roleManager;
+
+        public AccountServices(IUserRepo repo, UserManager<User> userManager, SignInManager<User> signInManager, IEmailServices emailService, RoleManager<IdentityRole> roleManager)
         {
             this.repo = repo;
             this.userManager = userManager;
             this.signInManager = signInManager;
             this.emailService = emailService;
+            this.roleManager = roleManager;
         }
 
         public async Task<IdentityResult> Login(UserLogin login)
@@ -36,14 +39,9 @@ namespace GYM.BLL.Services.Implementation
             var result = await signInManager.PasswordSignInAsync(
                 user.UserName,
                 login.Password,
-                isPersistent: true,
+                isPersistent: false,
                 lockoutOnFailure: false);
 
-
-            if (result.Succeeded)
-            {
-                await signInManager.SignInAsync(user, isPersistent: false);
-            }
             return result.Succeeded
                 ? IdentityResult.Success
                 : IdentityResult.Failed(new IdentityError { Description = "Invalid login attempt" });
@@ -73,6 +71,9 @@ namespace GYM.BLL.Services.Implementation
                 });
             }
 
+            // Ensure valid role selection (fallback to User just in case)
+            var roleToAssign = (register.Role == "Org" || register.Role == "Coach") ? register.Role : "User";
+
             var user = new User
             {
                 UserName = register.Username,
@@ -81,8 +82,6 @@ namespace GYM.BLL.Services.Implementation
             };
 
             var result = await userManager.CreateAsync(user, register.Password);
-
-
 
             if (result.Succeeded)
             {
@@ -100,11 +99,13 @@ namespace GYM.BLL.Services.Implementation
                 <p>{confirmationLink}</p>
                 <p>This link will expire in 24 hours.</p>
                 ");
-                //if (!await _roleManager.RoleExistsAsync("User"))
-                //{
-                //    await _roleManager.CreateAsync(new IdentityRole("User"));
-                //}
-                await userManager.AddToRoleAsync(user, "User");
+
+                if (!await roleManager.RoleExistsAsync(roleToAssign))
+                {
+                    await roleManager.CreateAsync(new IdentityRole(roleToAssign));
+                }
+
+                await userManager.AddToRoleAsync(user, roleToAssign);
             }
             return result;
         }
@@ -183,7 +184,7 @@ namespace GYM.BLL.Services.Implementation
                             $@"
                     <h2>Password Changed</h2>
                     <p>Your password has been successfully changed.</p>
-                    
+
                     <ul>
                         <li>Sign in with your new password to verify it works</li>
                         <li>Review your account activity</li>

@@ -14,7 +14,7 @@ namespace GYM.PLL
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -74,6 +74,18 @@ namespace GYM.PLL
             builder.Services.AddScoped<ITopicServices, TopicServices>();
 
             builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
+
+            builder.Services.AddAuthentication()
+                .AddGoogle(options =>
+                {
+                    options.ClientId = builder.Configuration["Authentication:Google:ClientId"];
+                    options.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
+                })
+                .AddFacebook(options =>
+                {
+                    options.AppId = builder.Configuration["Authentication:Facebook:AppId"];
+                    options.AppSecret = builder.Configuration["Authentication:Facebook:AppSecret"];
+                });
             // Configure file upload limits
             builder.Services.Configure<FormOptions>(options =>
             {
@@ -83,7 +95,7 @@ namespace GYM.PLL
                 options.KeyLengthLimit = int.MaxValue;
             });
 
-// Configure request limits
+            // Configure request limits
             builder.WebHost.ConfigureKestrel(options =>
             {
                 options.Limits.MaxRequestBodySize = 104857600; // 100MB
@@ -102,6 +114,21 @@ namespace GYM.PLL
             app.UseRouting();
             app.UseAuthentication();
             app.UseAuthorization();
+
+            // Seed Roles
+            using (var scope = app.Services.CreateScope())
+            {
+                var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+                var roles = new[] { "Org", "Coach", "User" };
+
+                foreach (var role in roles)
+                {
+                    if (!await roleManager.RoleExistsAsync(role))
+                    {
+                        await roleManager.CreateAsync(new IdentityRole(role));
+                    }
+                }
+            }
 
             app.MapControllerRoute(
                 name: "default",

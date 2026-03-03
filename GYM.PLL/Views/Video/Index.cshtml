@@ -1,27 +1,38 @@
 @model IEnumerable<GYM.BLL.ModelVM.Video.DisplayVideo>
 
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 class="mb-0">Videos</h2>
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-end mb-4 border-bottom pb-3" style="border-color: rgba(255,255,255,0.05) !important;">
+        <div>
+            <h2 class="mb-1 fw-bold">Video Library</h2>
+            <p class="text-muted mb-0">Browse latest coaching and nutrition materials.</p>
+        </div>
     </div>
+
     <div class="row g-4">
         @foreach (var v in Model)
         {
             <div class="col-md-6 col-lg-4">
-                <div class="card h-100 shadow-sm">
-                    <div class="ratio ratio-16x9">
-                        <video controls src="/@v.VideoPath"></video>
-                    </div>
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <span class="badge bg-secondary">@v.Category</span>
-                            <small class="text-muted">@v.UploadedOn.ToString("g")</small>
+                <div class="card h-100 border-0 overflow-hidden" style="background: rgba(15, 23, 42, 0.4);">
+                    <div class="video-card-container position-relative">
+                        <div class="ratio ratio-16x9">
+                            <video controls src="/@v.VideoPath" preload="metadata" style="object-fit: contain; background: #000;"></video>
                         </div>
-                        <div class="mt-2 text-light">@v.TopicName</div>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge @(v.Category.ToString() == "Training" ? "bg-gradient-primary" : "bg-secondary")">@v.Category</span>
+                            <small class="text-muted d-flex align-items-center gap-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" class="bi bi-clock" viewBox="0 0 16 16">
+                                    <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/>
+                                    <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/>
+                                </svg>
+                                @v.UploadedOn.ToString("MMM dd, yyyy")
+                            </small>
+                        </div>
+                        <h5 class="card-title fw-semibold text-white mb-2">@v.TopicName</h5>
                     </div>
                 </div>
             </div>
         }
     </div>
 </div>
-

@@ -19,7 +19,7 @@ namespace GYM.PLL.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> SignUp()
+        public IActionResult SignUp()
         {
             return View();
         }
@@ -53,7 +53,7 @@ namespace GYM.PLL.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Login()
+        public IActionResult Login()
         {
             return View();
         }

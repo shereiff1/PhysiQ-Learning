@@ -1,34 +1,52 @@
 @model IEnumerable<GYM.BLL.ModelVM.Topic.TopicVM>
 @using GYM.DAL.Entities;
 
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 class="mb-0">Topics</h2>
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1 fw-bold">Topics Explorer</h2>
+            <p class="text-muted mb-0">Browse categories or create new ones.</p>
+        </div>
         @if (User.IsInRole("Admin"))
         {
-            <a class="btn btn-primary" asp-action="Create" asp-controller="Topic">Create Topic</a>
+            <a class="btn btn-primary" asp-action="Create" asp-controller="Topic">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-lg me-1" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2Z"/>
+                </svg> Create Topic
+            </a>
         }
     </div>
 
-    <div class="mb-4">
-        <a class="btn btn-outline-light me-2" asp-action="Index">All</a>
-        <a class="btn btn-outline-light me-2" asp-action="Index" asp-route-category="@Category.Training">Training</a>
-        <a class="btn btn-outline-light" asp-action="Index" asp-route-category="@Category.Nutrition">Nutrition</a>
+    <div class="mb-5 d-flex gap-2 p-2 rounded-pill" style="background: rgba(255,255,255,0.03); display: inline-flex; border: 1px solid rgba(255,255,255,0.05);">
+        <a class="btn btn-outline-light rounded-pill px-4" asp-action="Index">All</a>
+        <a class="btn btn-outline-light rounded-pill px-4" asp-action="Index" asp-route-category="@Category.Training">Training</a>
+        <a class="btn btn-outline-light rounded-pill px-4" asp-action="Index" asp-route-category="@Category.Nutrition">Nutrition</a>
     </div>
 
     <div class="row g-4">
         @foreach (var t in Model)
         {
-            <div class="col-md-4">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body d-flex flex-column">
-                        <div class="d-flex align-items-center justify-content-between">
-                            <h5 class="card-title mb-0">@t.Name</h5>
-                            <span class="badge bg-secondary">@t.Category</span>
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column p-4">
+                        <div class="d-flex align-items-start justify-content-between mb-3">
+                            <h4 class="card-title fw-semibold mb-0 pe-2">@t.Name</h4>
+                            <span class="badge flex-shrink-0 @(t.Category == Category.Training ? "bg-gradient-primary" : "bg-secondary")">@t.Category</span>
                         </div>
-                        <p class="card-text mt-2">@t.VideosCount videos</p>
-                        <div class="mt-auto">
-                            <a class="btn btn-sm btn-primary" asp-controller="Video" asp-action="ByTopic" asp-route-id="@t.Id">View Videos</a>
+                        <p class="card-text text-muted mb-4 d-flex align-items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-play-circle" viewBox="0 0 16 16">
+                                <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                                <path d="M6.271 5.055a.5.5 0 0 1 .52.038l3.5 2.5a.5.5 0 0 1 0 .814l-3.5 2.5A.5.5 0 0 1 6 10.5v-5a.5.5 0 0 1 .271-.445z"/>
+                            </svg>
+                            @t.VideosCount videos
+                        </p>
+                        <div class="mt-auto pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                            <a class="btn btn-outline-light w-100 d-flex justify-content-between align-items-center" asp-controller="Video" asp-action="ByTopic" asp-route-id="@t.Id">
+                                <span>View Videos</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right-short" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"/>
+                                </svg>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -36,4 +54,3 @@
         }
     </div>
 </div>
-
